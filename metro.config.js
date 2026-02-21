@@ -1,0 +1,12 @@
+// Learn more https://docs.expo.io/guides/customizing-metro
+const { getDefaultConfig } = require('expo/metro-config');
+
+/** @type {import('expo/metro-config').MetroConfig} */
+const config = getDefaultConfig(__dirname);
+
+// Add support for .cjs files, which is required by newer versions of three.js
+config.resolver.sourceExts.push('cjs', 'mjs');
+
+config.resolver.assetExts.push('glb', 'gltf', 'png', 'jpg');
+
+module.exports = config;
